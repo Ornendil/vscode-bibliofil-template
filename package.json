@@ -1,0 +1,59 @@
+{
+    "name": "bibliofil-template",
+    "displayName": "Bibliofil Template Support",
+    "description": "Syntax highlighting for Bibliofil brev- og utskriftsmaler",
+    "version": "0.0.1",
+    "publisher": "your-name",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "bibliofil-template",
+                "aliases": [
+                    "Bibliofil Template",
+                    "Bibliofil"
+                ],
+                "extensions": [
+                    ".post",
+                    ".epost",
+                    ".sms",
+                    ".mal"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "bibliofil-template",
+                "scopeName": "text.bibliofil-template",
+                "path": "./syntaxes/bibliofil-template.tmLanguage.json",
+                "embeddedLanguages": {
+                    "meta.embedded.line.tcl.bibliofil": "tcl"
+                }
+            }
+        ],
+        "commands": [
+            {
+                "command": "bibliofil-template.smartEnter",
+                "title": "Bibliofil Smart Enter"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "bibliofil-template.smartEnter",
+                "key": "enter",
+                "when": "editorTextFocus && editorLangId == bibliofil-template"
+            }
+        ]
+    },
+    "main": "./extension.js",
+    "activationEvents": [
+        "onLanguage:bibliofil-template",
+        "onCommand:bibliofil-template.smartEnter"
+    ]
+}

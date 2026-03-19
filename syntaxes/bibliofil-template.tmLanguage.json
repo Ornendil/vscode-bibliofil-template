@@ -1,0 +1,96 @@
+{
+    "scopeName": "text.bibliofil-template",
+    "name": "Bibliofil Template",
+    "patterns": [
+        {
+            "include": "#comment-line"
+        },
+        {
+            "include": "#repeter-end"
+        },
+        {
+            "include": "#embedded-tcl-line"
+        },
+        {
+            "include": "#bibliofil-variable"
+        }
+    ],
+    "repository": {
+        "comment-line": {
+            "patterns": [
+                {
+                    "match": "^\\s*(@#).*$",
+                    "captures": {
+                        "1": {
+                            "name": "punctuation.definition.comment.bibliofil"
+                        }
+                    },
+                    "name": "comment.line.number-sign.bibliofil"
+                }
+            ]
+        },
+        "repeter-end": {
+            "patterns": [
+                {
+                    "match": "^\\s*@@\\s*$",
+                    "name": "punctuation.section.block.end.tcl"
+                }
+            ]
+        },
+        "embedded-tcl-line": {
+            "patterns": [
+                {
+                    "begin": "^(\\s*@\\s*)(?!#)(?!@\\s*$)",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keyword.control.bibliofil"
+                        }
+                    },
+                    "end": "$",
+                    "name": "meta.embedded.line.tcl.bibliofil",
+                    "patterns": [
+                        {
+                            "match": "(if|elseif|else|set|source|append|switch|incr|foreach|for|while|proc|return|break|continue|close|open|string|expr|clock|regsub|read|repeter)\\b",
+                            "captures": {
+                                "1": {
+                                    "name": "keyword.other.tcl"
+                                }
+                            }
+                        },
+                        {
+                            "match": "&(SIZE|BOLD|KVITTKUTT|ITALIC|UNDERLINE)[A-Za-z0-9]*",
+                            "name": "keyword.control.bibliofil"
+                        },
+                        {
+                            "match": "&[A-Za-zÆØÅæøå_][A-Za-z0-9_]*",
+                            "name": "variable.other.readwrite.bibliofil"
+                        },
+                        {
+                            "match": "\\$[A-Za-z_][A-Za-z0-9_]*",
+                            "name": "variable.other.tcl"
+                        },
+                        {
+                            "include": "source.tcl"
+                        }
+                    ]
+                }
+            ]
+        },
+        "bibliofil-variable": {
+            "patterns": [
+                {
+                    "match": "&(SIZE|BOLD|KVITTKUTT|ITALIC|UNDERLINE)[A-Za-z0-9]*",
+                    "name": "keyword.control.bibliofil"
+                },
+                {
+                    "match": "&[A-Za-zÆØÅæøå_][A-Za-z0-9_]*",
+                    "name": "variable.other.readwrite.bibliofil"
+                },
+                {
+                    "match": "\\$[A-Za-z_][A-Za-z0-9_]*",
+                    "name": "variable.other.tcl"
+                }
+            ]
+        }
+    }
+}
